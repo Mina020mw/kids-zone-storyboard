@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ستوري بورد Kids Zone</title>
+<meta name="claude:search" content="ستوري بورد متحرك لتصوير ريل محل ملابس أطفال. كل لقطة فيها رسم لحركة الكاميرا من فوق وشكل الكادر على الموبايل وتعليمات للمصور.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e6f8f4;--card:#fff;--ink:#14343a;--teal:#14a79a;--or:#f08a24;--ye:#f6c419;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e2427;--card:#173337;--ink:#e8f7f4}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e2427;--card:#173337;--ink:#e8f7f4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 'Baloo Bhaijaan 2',Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:18px 14px 40px}
+h1{font-size:28px;line-height:1.3}
+h2{font-size:22px;margin:14px 0 8px}
+nav{display:flex;gap:6px;margin-top:12px}
+button{font:600 16px 'Baloo Bhaijaan 2',Tahoma,sans-serif;border:0;border-radius:12px;background:var(--card);color:var(--ink);padding:8px 14px;cursor:pointer}
+nav button{flex:1;padding:6px 0}
+nav button[aria-current=true]{background:var(--or);color:#14343a}
+.st{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}
+figure{background:var(--card);border-radius:16px;padding:8px;text-align:center;font-size:14px}
+canvas{width:100%;display:block}
+.bar{height:6px;background:var(--card);margin:10px 0;border-radius:3px;overflow:hidden}
+#p{height:100%;background:var(--teal);width:0}
+.ctl{display:flex;gap:8px}.ctl button{flex:1}
+ol{padding-inline-start:22px}
+.tip{margin-top:12px;border:2px dashed var(--ye);border-radius:12px;padding:10px 12px}
+</style>
+</head>
+<body>
+<main>
+<h1>ستوري بورد ريل Kids Zone</h1>
+<p>دوس على رقم اللقطة، واتفرج على الحركة قبل ما تصوّرها.</p>
+<nav id="nav" aria-label="اللقطات"></nav>
+<h2 id="t" aria-live="polite"></h2>
+<div class="st">
+<figure><canvas id="a" width="400" height="400"></canvas>من فوق: الكاميرا البرتقاني</figure>
+<figure><canvas id="b" width="225" height="400"></canvas>شكلها على الموبايل</figure>
+</div>
+<div class="bar"><div id="p"></div></div>
+<div class="ctl"><button id="prev">اللي قبلها</button><button id="play">إيقاف</button><button id="next">اللي بعدها</button></div>
+<h2>اعمل كده</h2>
+<ol id="s"></ol>
+<p class="tip" id="tip"></p>
+<h2>قبل ما تبدأ</h2>
+<ol>
+<li>صوّر بالطول 9:16 و60fps.</li>
+<li>اقفل الـ exposure والـ white balance.</li>
+<li>النور ثابت في مكانه ومش بيلف مع الكاميرا.</li>
+</ol>
+</main>
+<script>
+const S=[
+['الهوك: اللبس بيتغير','0 إلى 3 ثواني','spin',['خد تغييرتين من لقطة الـ 360 (رقم 6) وحطهم في أول الفيديو.','القطع يبقى سريع على التراك.'],'مش محتاجة تصوير لوحدها، دي من المونتاج.'],
+['الأقسام والأعمار','3 إلى 8 ثواني','pan',['ابدأ من طرف الستاند.','اعمل pan بالجيمبل بهدوء لحد القطعة المميزة.','اقف عليها ثانية.'],'القطعة اللي هتقف عليها تكون متسطرة ومفرودة.'],
+['الإكسسوارات','8 إلى 11 ثانية','push',['ركّز النور على الإكسسوارات.','قرّب بالجيمبل ببطء من القطعة.'],'ضهر الكادر يكون هادي ومش زحمة.'],
+['لمس الخامة','11 إلى 14 ثانية','rub',['Close up على القماش.','الإيد تفرك الخامة، والكاميرا تتحرك معاها.'],'الفوكس على الصوابع والقماش.'],
+['رباط الهودي','14 إلى 17 ثانية','pull',['Close up على الرباط.','الإيد تسحبه لتحت، والكاميرا تنزل معاها (tilt).'],'كرر السحبة 3 مرات واختار أحسنها.'],
+['لفة 360 وتغيير اللبس','17 إلى 28 ثانية','spin',['الطفل واقف على العلامة، والكاميرا قدامه.','لف حواليه لحد ضهره واقف.','الكاميرا تفضل مكانها، والطفل يغيّر ويرجع نفس الوقفة.','كمّل اللفة، وكرر مع كل طقم (3 أو 4).'],'علّم بشريط مكان رجلين الطفل ونقط وقوف الكاميرا، وثبّت الارتفاع والمسافة.'],
+['الخروج وواجهة المحل','28 إلى 34 ثانية','out',['ابدأ جوه المحل ووشك للباب.','اخرج بظهرك أو لقدام بخطوة هادية.','لف وصوّر الواجهة واليافطة كاملة.'],'اكتب في المونتاج: من زمان وإحنا بنلبّس ولاد ديرب نجم، وبعدها العنوان.']];
+const $=i=>document.getElementById(i),A=$('a').getContext('2d'),B=$('b').getContext('2d');
+const C=['#f08a24','#14a79a','#8b6fd1','#e5577a'];
+const E=x=>x<0?0:x>1?1:x*x*(3-2*x);
+let n=0,time=0,last=null,on=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+function R(c,x,y,w,h,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,8);c.fill()}
+function O(c,x,y,r,f){c.fillStyle=f;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+function T(c,s,x,y){c.fillStyle='#14343a';c.font='600 18px Tahoma';c.textAlign='center';c.fillText(s,x,y)}
+function shirt(c,x,y,s,f){c.save();c.translate(x,y);c.scale(s,s);c.fillStyle=f;c.beginPath();'-20,-35 -45,-20 -35,0 -23,-6 -23,38 23,38 23,-6 35,0 45,-20 20,-35 0,-25'.split(' ').forEach(p=>c.lineTo(...p.split(',')));c.fill();c.restore()}
+function cam(x,y,dx,dy){A.save();A.translate(x,y);A.rotate(Math.atan2(dy-y,dx-x));A.fillStyle='rgba(240,138,36,.2)';A.beginPath();A.moveTo(0,0);A.lineTo(70,-28);A.lineTo(70,28);A.fill();R(A,-20,-14,30,28,'#f08a24');A.restore()}
+function path(x1,y1,x2,y2){A.strokeStyle='#f08a24';A.lineWidth=3;A.setLineDash([8,8]);A.beginPath();A.moveTo(x1,y1);A.lineTo(x2,y2);A.stroke();A.setLineDash([])}
+function draw(){
+const k=S[n][2],u=(time%5)/5,e=E(u);
+A.clearRect(0,0,400,400);R(A,0,0,400,400,'#f4fbf9');R(B,0,0,225,400,'#d9efea');
+if(k=='spin'){
+const t=(time%10)/10;let an,ch=false,o=Math.floor(time/10)*2;
+if(t<.35)an=E(t/.35)*.5;else if(t<.5){an=.5;ch=true}else if(t<.85){an=.5+E((t-.5)/.35)*.5;o++}else{an=1;ch=true;o++}
+if(t>.43&&t<.5||t>.93)o++;
+const q=an*6.283,x=200+Math.sin(q)*135,y=200+Math.cos(q)*135,col=C[o%4];
+A.strokeStyle='#14a79a';A.lineWidth=3;A.setLineDash([8,8]);A.beginPath();A.arc(200,200,135,0,7);A.stroke();A.setLineDash([]);
+O(A,200,200,34,col);O(A,200,200,18,'#d9a47c');O(A,200,215,5,'#14343a');cam(x,y,200,200);
+T(A,'قدام',200,385);T(A,'ضهر: غيّر هنا',200,28);
+const w=Math.cos(q),sw=.55+.45*Math.abs(w);
+R(B,85,250,22,90,'#35606a');R(B,118,250,22,90,'#35606a');
+B.save();B.translate(112,0);B.scale(sw,1);shirt(B,0,210,1.5,col);B.restore();
+O(B,112,125,36,w>0?'#d9a47c':'#5a3b28');
+if(w>0){O(B,100,128,4,'#14343a');O(B,124,128,4,'#14343a')}
+if(ch)T(B,'الكاميرا ثابتة، غيّر اللبس',112,375);
+}else if(k=='pan'){
+for(let i=0;i<5;i++){O(A,60+i*70,90,24,C[i%4]);shirt(B,112+(i-e*4)*130,200,1.6,C[i%4])}
+T(A,'ستاند اللبس',200,40);const x=60+e*280;cam(200,310,x,90);B.fillStyle='#14343a';B.fillRect(0,135,225,5);
+}else if(k=='push'){
+O(A,200,90,32,'#f6c419');path(200,360,200,170);cam(200,350-e*170,200,90);
+const s=1+e*1.3;B.save();B.translate(112,200);B.scale(s,s);R(B,-35,5,70,30,'#e5577a');O(B,0,0,24,'#f6c419');O(B,-28,48,12,'#8b6fd1');O(B,28,48,12,'#14a79a');B.restore();
+}else if(k=='rub'||k=='pull'){
+shirt(A,200,110,2,'#14a79a');const m=Math.sin(u*12.56)*(k=='rub'?30:0);cam(200+m,300,200+m,110);T(A,'قريب جداً من القطعة',200,375);
+R(B,0,0,225,400,'#14a79a');
+if(k=='rub'){for(let i=0;i<15;i++){B.fillStyle='#0f8c82';B.fillRect(0,i*30+m/3,225,8)}R(B,95+m,190,160,34,'#d9a47c');R(B,115+m,232,140,32,'#c8916a')}
+else{const d=e*130;O(B,80,40,14,'#14343a');R(B,76,40,8,150+d,'#fff');R(B,140,40,8,150,'#fff');R(B,68,180+d,110,38,'#d9a47c')}
+}else{
+R(A,60,30,280,200,'#cdebe5');R(A,160,222,80,14,'#f4fbf9');T(A,'جوه المحل',200,80);T(A,'الشارع',80,300);
+path(200,120,200,365);const y=130+e*230;cam(200,y,200,y<235?400:0);
+const s=.55+(1-e)*1.2;B.save();B.translate(112,200);B.scale(s,s);R(B,-95,-110,190,220,'#fff');R(B,-85,-100,170,45,'#f08a24');T(B,'Kids Zone',0,-72);R(B,-35,-20,70,130,'#14a79a');shirt(B,-65,20,.6,'#8b6fd1');shirt(B,65,20,.6,'#e5577a');B.restore();
+}}
+function go(i){n=(i+S.length)%S.length;time=0;const s=S[n];$('t').textContent=(n+1)+'. '+s[0]+' ('+s[1]+')';$('s').innerHTML=s[3].map(x=>'<li>'+x+'</li>').join('');$('tip').textContent=s[4];[...$('nav').children].forEach((b,j)=>b.setAttribute('aria-current',j==n));draw()}
+S.forEach((s,i)=>{const b=document.createElement('button');b.textContent=i+1;b.onclick=()=>go(i);$('nav').append(b)});
+function label(){$('play').textContent=on?'إيقاف':'تشغيل'}
+$('play').onclick=()=>{on=!on;label()};$('prev').onclick=()=>go(n-1);$('next').onclick=()=>go(n+1);
+function loop(t){if(on&&last!=null){time+=Math.min(t-last,100)/1000;const d=S[n][2]=='spin'?10:5;$('p').style.width=(time%d)/d*100+'%';draw()}last=t;requestAnimationFrame(loop)}
+label();go(0);requestAnimationFrame(loop);
+</script>
+</body>
+</html>
